@@ -1,0 +1,468 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: #0f172a;
+  background: #eef2f6;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(148, 163, 184, 0.22), transparent 32rem),
+    #eef2f6;
+  padding: 1rem;
+}
+
+.container {
+  width: min(100%, 920px);
+  margin: 0 auto;
+}
+
+.hero {
+  width: 100%;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  margin-bottom: 1.25rem;
+}
+
+
+.heroOffice p {
+  margin: 0;
+  font-size: clamp(0.72rem, 1.2vw, 0.9rem);
+  color: #64748b;
+}
+
+.heroOffice h2 {
+  margin: 0.1rem 0;
+  font-size: clamp(0.85rem, 1.8vw, 1.15rem);
+  color: #1e293b;
+  font-weight: 800;
+  line-height: 0.2;
+}
+
+.heroMain {
+  text-align: center;
+}
+
+.heroMain h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 5vw, 4rem);
+  line-height: 0.5;
+  letter-spacing: -0.04em;
+  color: #0f172a;
+  font-weight: 900;
+}
+
+.ordinanceNote {
+  margin: clamp(0.65rem, 2vw, 0.85rem) 0 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: clamp(0.82rem, 2.4vw, 1rem);
+  color: #64748b;
+  font-weight: 600;
+}
+
+.infoButton {
+  width: clamp(20px, 5vw, 23px);
+  height: clamp(20px, 5vw, 23px);
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-size: clamp(0.72rem, 2vw, 0.8rem);
+  font-weight: 900;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.infoButton:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.card,
+.fareCard {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 22px;
+  padding: clamp(1rem, 3vw, 1.35rem);
+  margin-bottom: 1rem;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.card h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.65rem, 5vw, 4rem);
+  line-height: 0.5;
+  letter-spacing: -0.04em;
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.optionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.optionCard {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 18px;
+  padding: clamp(0.9rem, 3vw, 1rem);
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.optionCard:hover {
+  transform: translateY(-1px);
+  border-color: #94a3b8;
+}
+
+.optionCard.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.optionCard strong {
+  display: block;
+  font-size: clamp(0.92rem, 2.6vw, 1rem);
+  margin-bottom: 0.3rem;
+}
+
+.optionCard span {
+  display: block;
+  font-size: clamp(0.78rem, 2.2vw, 0.9rem);
+  color: inherit;
+  opacity: 0.78;
+  line-height: 1.35;
+}
+
+.inputLabel {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: clamp(0.82rem, 2.2vw, 0.95rem);
+  color: #475569;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 0.95rem 1rem;
+  font-size: clamp(1rem, 3vw, 1.1rem);
+  outline: none;
+  color: #0f172a;
+}
+
+input:focus {
+  border-color: #0f172a;
+  background: #ffffff;
+}
+
+.fareCard {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.fareCard > p {
+  margin: 0;
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
+  color: #cbd5e1;
+  font-weight: 700;
+}
+
+.fareCard h2 {
+  margin: 0.3rem 0 1.2rem;
+  font-size: clamp(2.4rem, 10vw, 4rem);
+  letter-spacing: -0.05em;
+}
+
+.fareBreakdown {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: clamp(0.85rem, 2.4vw, 0.95rem);
+}
+
+.fareBreakdown span {
+  color: #cbd5e1;
+}
+
+.footer {
+  text-align: center;
+  padding: 1.25rem 0;
+  color: #64748b;
+  font-size: clamp(0.78rem, 2.2vw, 0.9rem);
+  font-weight: 600;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.modalCard {
+  width: min(100%, 540px);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: clamp(1.2rem, 4vw, 1.6rem);
+  position: relative;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+}
+
+.modalClose {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  border: none;
+  background: #f1f5f9;
+  color: #0f172a;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modalCard h2 {
+  margin: 0;
+  padding-right: 2.5rem;
+  font-size: clamp(1.25rem, 4vw, 1.6rem);
+  color: #0f172a;
+}
+
+.modalSubtext {
+  color: #64748b;
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(0.85rem, 2.4vw, 0.95rem);
+  line-height: 1.5;
+}
+
+.modalSection {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 1rem;
+  margin-top: 0.8rem;
+}
+
+.modalSection h3 {
+  margin: 0 0 0.55rem;
+  color: #1e293b;
+  font-size: clamp(1rem, 3vw, 1.1rem);
+}
+
+.modalSection p {
+  margin: 0.45rem 0;
+  color: #475569;
+  font-size: clamp(0.85rem, 2.4vw, 0.95rem);
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 0.75rem;
+  }
+
+  .hero {
+    border-radius: 20px;
+  }
+
+  .optionGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .fareBreakdown {
+    align-items: flex-start;
+  }
+}
+.heroTop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.7rem, 2.5vw, 1rem);
+  margin-bottom: clamp(1.4rem, 4vw, 2rem);
+  text-align: left;
+}
+
+.heroLogo {
+  width: clamp(58px, 12vw, 82px);
+  height: clamp(58px, 12vw, 82px);
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.heroOffice {
+  text-align: center;
+}
+
+.heroOffice h2 {
+  margin: 0;
+  font-size: clamp(0.95rem, 2.8vw, 1.25rem);
+  color: #0f172a;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.heroOffice p {
+  margin: 0.35rem 0 0;
+  font-size: clamp(0.78rem, 2.2vw, 0.95rem);
+  color: #64748b;
+}
+.hotlineButton {
+  width: 30%;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 18px;
+  padding: 0.95rem 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.hotlineButton:hover {
+  background: #f8fafc;
+}
+.report h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  color: #1e293b;
+}
+.contactLink {
+  display: block;
+  text-decoration: none;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  margin-top: 0.6rem;
+  font-weight: 700; 
+}
+
+.contactLink:hover {
+  background: #f1f5f9;
+}
+.modalSection h3 {
+  color: #00448c; 
+  font-weight: 700;
+}
+select {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 0.95rem 1rem;
+  font-size: clamp(0.95rem, 3vw, 1.05rem);
+  outline: none;
+  color: #0f172a;
+  margin-bottom: 1rem;
+}
+
+select:focus {
+  border-color: #0f172a;
+  background: #ffffff;
+}
+
+.routeHint {
+  margin: 0.2rem 0 0;
+  color: #64748b;
+  font-size: clamp(0.8rem, 2.4vw, 0.9rem);
+  line-height: 1.45;
+}
+.routeFound,
+.routeNotFound {
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  margin-top: 0.5rem;
+  font-size: clamp(0.82rem, 2.4vw, 0.95rem);
+  font-weight: 700;
+}
+
+.routeFound {
+  background: #ecfdf5;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.routeNotFound {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+.routeFound p,
+.routeNotFound p {
+  margin: 0;
+}
+.routeMiniSummary {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.routeMiniSummary span {
+  font-size: 1.1rem;
+}
+
+.routeMiniSummary p {
+  margin: 0.35rem 0 0;
+}
+.swapIconButton {
+  display: block;
+  margin: -0.35rem auto 0.65rem;
+  border: none;
+  background: transparent;
+  color: #0f172a;
+  font-size: 1.6rem;
+  font-weight: 900;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.swapIconButton:hover:not(:disabled) {
+  transform: scale(1.1);
+}
+
+.swapIconButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
